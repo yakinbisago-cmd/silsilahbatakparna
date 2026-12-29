@@ -1250,19 +1250,8 @@
                 }
             });
 
-            if (!q || 'non-parna'.includes(q) || 'non parna'.includes(q)) {
-                html += `
-                    <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 sticky top-0 border-b border-emerald-100">Lainnya</div>
-                    <button type="button" onclick="selectCombo(${slot}, '${NON_PARNA_ID}', 'Non-PARNA')" class="w-full text-left px-3 py-2 text-xs hover:bg-emerald-50 flex items-center justify-between">
-                        <span class="font-semibold text-slate-800">Non-PARNA (Di luar PARNA)</span>
-                        <span class="text-[9px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">Non-PARNA</span>
-                    </button>
-                `;
-            }
-
             if (!html && q) {
-                const safeQ = query.trim().replace(/'/g, "\\'");
-                html = `<button type="button" onclick="selectCombo(${slot}, '${NON_PARNA_ID}', '${safeQ}')" class="w-full text-left px-3 py-2.5 text-xs hover:bg-emerald-50 text-slate-700">Gunakan <strong>"${query.trim()}"</strong> sebagai Non-PARNA</button>`;
+                html = `<div class="px-3 py-2.5 text-xs text-slate-500">Marga tidak ditemukan di dalam rumpun PARNA.</div>`;
             }
             listEl.innerHTML = html;
         }
@@ -1328,17 +1317,16 @@
         function resolveMarga(id, text) {
             const t = (text || '').trim();
             if (!id && !t) return null;
-            if (id === NON_PARNA_ID) return { type: 'non', name: t || 'Non-PARNA' };
             if (id) {
                 const f = MARGA_DATA.find(m => m.id === id);
                 if (f) return { type: 'parna', name: f.nama, data: f };
             }
             const exact = MARGA_DATA.find(m => m.nama.toLowerCase() === t.toLowerCase());
             if (exact) return { type: 'parna', name: exact.nama, data: exact };
-            return { type: 'non', name: t };
+            return null;
         }
 
-        // Hasil Cek Hubungan Adat — Horizontal Ringkas (Rata Kiri - Kanan)
+        // Hasil Cek Hubungan Adat — Horizontal Ringkas (Khusus Marga PARNA)
         window.checkNamarito = function() {
             const res = document.getElementById('namarito-result');
             const m1 = resolveMarga(document.getElementById('namarito-1').value, document.getElementById('namarito-input-1').value);
@@ -1346,7 +1334,7 @@
 
             if (!m1 || !m2) {
                 res.className = 'rounded-2xl p-3 bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center gap-2 animate-fade-up';
-                res.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i><span>Mohon isi <strong>Marga Pertama</strong> dan <strong>Marga Kedua</strong> terlebih dahulu.</span>`;
+                res.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i><span>Mohon pilih <strong>Marga Pertama</strong> dan <strong>Marga Kedua</strong> dari daftar marga <strong>PARNA</strong>.</span>`;
                 res.classList.remove('hidden');
                 lucide.createIcons();
                 return;
@@ -1372,24 +1360,6 @@
                     </div>
                 `;
                 saveCheckHistory(m1.name, m2.name, true);
-            } else {
-                res.className = 'rounded-2xl p-3 bg-white text-slate-900 border-l-4 border-l-emerald-600 shadow-lg animate-fade-up';
-                res.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <div class="flex flex-col items-center justify-center shrink-0 w-20 text-center">
-                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center mb-1">
-                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-[9px] font-extrabold uppercase tracking-tight bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-tight">AMAN</span>
-                        </div>
-                        <div class="flex-1 min-w-0 border-l border-slate-200 pl-3 text-[11px] leading-snug">
-                            <div class="font-extrabold text-emerald-700 text-xs">BUKAN MARITO</div>
-                            <div class="text-slate-700 mt-0.5"><strong>${m1.name}</strong> &amp; <strong>${m2.name}</strong> tidak keduanya berada di dalam rumpun PARNA.</div>
-                            <div class="text-emerald-700 font-semibold mt-0.5">Panggilan adat mengikuti <em>Dalihan Na Tolu</em> setempat.</div>
-                        </div>
-                    </div>
-                `;
-                saveCheckHistory(m1.name, m2.name, false);
             }
             res.classList.remove('hidden');
             lucide.createIcons();
