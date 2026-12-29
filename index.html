@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silsilah &amp; Tarombo Marga PARNA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        /* Hilangkan scrollbar horizontal namun tetap bisa digeser */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animasi halus saat perpindahan tampilan */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.22s ease-out forwards;
+        }
+        /* Garis konektor silsilah vertikal */
+        .tree-line {
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(to bottom, #9333ea, #c084fc);
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased">
+
+    <!-- WADAH UTAMA MOBILE SUPER-APP -->
+    <div class="max-w-[480px] mx-auto bg-white min-h-screen shadow-2xl relative pb-24 overflow-x-clip">
+
+        <!-- 1. HEADER GRADIEN UNGU-LAVENDER LEMBUT (BERGAIRAH GRAB) -->
+        <header class="sticky top-0 z-30 pt-4 pb-5 px-4" style="background: linear-gradient(180deg, #9333ea 0%, #c084fc 48%, #f3e8ff 84%, #ffffff 100%);">
+            <div class="flex items-center gap-2.5 relative">
+                <!-- Kolom Pencarian Pill Putih Real-Time -->
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        type="text"
+                        id="global-search"
+                        placeholder="Cari marga PARNA..."
+                        autocomplete="off"
+                        class="w-full pl-11 pr-9 py-2.5 rounded-full bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-sm font-medium shadow-md border border-white/80 focus:outline-none focus:ring-2 focus:ring-purple-400"
+                    >
+                    <button
+                        type="button"
+                        id="clear-global-search"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                        aria-label="Hapus pencarian"
+                    >
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Dropdown Hasil Pencarian Global -->
+                    <div
+                        id="global-search-dropdown"
+                        class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-2xl border border-slate-200 max-h-64 overflow-y-auto z-50"
+                    ></div>
+                </div>
+
+                <!-- Avatar Bulat Putih dengan Ikon Perisai PARNA -->
+                <button
+                    type="button"
+                    onclick="openFilosofiModal()"
+                    class="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center shrink-0 hover:scale-105 transition active:scale-95"
+                    title="Tentang PARNA"
+                    aria-label="Tentang PARNA"
+                >
+                    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    </span>
+                </button>
+            </div>
+        </header>
+
+        <!-- KONTEN UTAMA BERDASARKAN TAB -->
+        <main class="px-4 -mt-1 space-y-5">
+
+            <!-- ================= TAB 1: BERANDA ================= -->
+            <div id="tab-beranda" class="space-y-5 animate-fade-up">
+
+                <!-- 2. GRID MENU IKON 2x4 (BERSIH & WARNA-WARNI) -->
+                <section class="pt-1">
+                    <div id="grid-menu-icons" class="grid grid-cols-4 gap-y-4 gap-x-2"></div>
+                    <!-- Indikator titik slider -->
+                    <div class="flex items-center justify-center gap-1.5 mt-4">
+                        <span class="w-5 h-1.5 rounded-full bg-slate-800"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                    </div>
+                </section>
+
+                <!-- 3. BARIS QUICK-ACTION PILLS HORIZONTAL (SCROLLABLE) -->
+                <section class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+                    <button
+                        type="button"
+                        onclick="focusCekAdat()"
+                        class="shrink-0 rounded-2xl border border-slate-200 bg-white hover:border-purple-300 px-3.5 py-2.5 flex items-center gap-3 shadow-xs transition active:scale-[0.98]"
+                    >
+                        <div class="text-left leading-tight">
+                            <div class="text-[11px] text-slate-500 font-medium">Cek Adat</div>
+                            <div class="text-xs font-extrabold text-slate-900">Cek Namarito</div>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="switchTab('daftar')"
+                        class="shrink-0 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 px-3.5 py-2.5 flex items-center gap-3 shadow-xs transition active:scale-[0.98]"
+                    >
+                        <div class="text-left leading-tight">
+                            <div class="text-[11px] text-slate-500 font-medium">Jelajahi</div>
+                            <div class="text-xs font-extrabold text-slate-900">4 Rumpun Utama</div>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="git-fork" class="w-4 h-4"></i>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openFilosofiModal()"
+                        class="shrink-0 rounded-2xl border border-slate-200 bg-white hover:border-amber-300 px-3.5 py-2.5 flex items-center gap-3 shadow-xs transition active:scale-[0.98]"
+                    >
+                        <div class="text-left leading-tight">
+                            <div class="text-[11px] text-slate-500 font-medium">Aturan Adat</div>
+                            <div class="text-xs font-extrabold text-slate-900">Sisada Anak</div>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openGroupDetail('siopatama')"
+                        class="shrink-0 rounded-2xl border border-slate-200 bg-white hover:border-teal-300 px-3.5 py-2.5 flex items-center gap-3 shadow-xs transition active:scale-[0.98]"
+                    >
+                        <div class="text-left leading-tight">
+                            <div class="text-[11px] text-slate-500 font-medium">Tamba Tua</div>
+                            <div class="text-xs font-extrabold text-slate-900">Si Opat Ama</div>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </span>
+                    </button>
+                </section>
+
+                <!-- 4. BAGIAN UNGGULAN "TEMUKAN SEKARANG >" — CEK HUBUNGAN ADAT (NAMARITO) -->
+                <section id="section-temukan" class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="switchTab('cek')" class="flex items-center gap-2 group">
+                            <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">Temukan Sekarang</h2>
+                            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </button>
+                        <span class="text-[11px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full">
+                            Cek Instan
+                        </span>
+                    </div>
+
+                    <!-- Kartu Promo Cek Hubungan Adat (Namarito) -->
+                    <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 text-white p-4 shadow-lg border border-purple-500/30 space-y-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-extrabold text-white leading-tight">Cek Hubungan Adat (Namarito)</h3>
+                                <p class="text-[11px] text-purple-200/90 truncate">Ketik langsung atau pilih dari daftar marga</p>
+                            </div>
+                        </div>
+
+                        <!-- Form Dual Searchable Combo-Box -->
+                        <div class="space-y-2.5">
+                            <!-- Marga Pertama -->
+                            <div class="relative" id="combo-wrap-1">
+                                <label for="namarito-input-1" class="block text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">
+                                    Marga Pertama
+                                </label>
+                                <div class="relative">
+                                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <input
+                                        type="text"
+                                        id="namarito-input-1"
+                                        placeholder="Ketik atau pilih marga pertama..."
+                                        autocomplete="off"
+                                        class="w-full pl-9 pr-14 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+                                    >
+                                    <button type="button" id="namarito-clear-1" class="hidden absolute right-8 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700" aria-label="Hapus marga pertama">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button type="button" id="namarito-toggle-1" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-purple-700" aria-label="Buka daftar marga pertama">
+                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <input type="hidden" id="namarito-1" value="">
+                                <div id="namarito-list-1" class="hidden absolute left-0 right-0 mt-1 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 max-h-56 overflow-y-auto z-50"></div>
+                            </div>
+
+                            <!-- Baris Swap Tengah -->
+                            <div class="flex items-center justify-center -my-1">
+                                <button
+                                    type="button"
+                                    onclick="swapMarga()"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[10px] font-bold text-amber-200 transition active:scale-95"
+                                >
+                                    <i data-lucide="arrow-up-down" class="w-3 h-3"></i>
+                                    <span>Tukar</span>
+                                </button>
+                            </div>
+
+                            <!-- Marga Kedua -->
+                            <div class="relative" id="combo-wrap-2">
+                                <label for="namarito-input-2" class="block text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">
+                                    Marga Kedua
+                                </label>
+                                <div class="relative">
+                                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <input
+                                        type="text"
+                                        id="namarito-input-2"
+                                        placeholder="Ketik atau pilih marga kedua..."
+                                        autocomplete="off"
+                                        class="w-full pl-9 pr-14 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+                                    >
+                                    <button type="button" id="namarito-clear-2" class="hidden absolute right-8 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700" aria-label="Hapus marga kedua">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button type="button" id="namarito-toggle-2" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-purple-700" aria-label="Buka daftar marga kedua">
+                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <input type="hidden" id="namarito-2" value="">
+                                <div id="namarito-list-2" class="hidden absolute left-0 right-0 mt-1 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 max-h-56 overflow-y-auto z-50"></div>
+                            </div>
+
+                            <!-- Tombol Utama Cek Sekarang -->
+                            <button
+                                type="button"
+                                onclick="checkNamarito()"
+                                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-xs shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]"
+                            >
+                                <i data-lucide="search-check" class="w-4 h-4"></i>
+                                <span>Cek Sekarang</span>
+                            </button>
+                        </div>
+
+                        <!-- Hasil Horizontal Ringkas (Rata Kiri - Kanan) -->
+                        <div id="namarito-result" class="hidden"></div>
+                    </div>
+                </section>
+
+                <!-- 5. PRATINJAU SINGKAT RUMPUN UTAMA -->
+                <section class="space-y-2.5 pb-2">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-extrabold text-slate-900">Jelajahi Rumpun</h2>
+                        <button type="button" onclick="switchTab('daftar')" class="text-xs font-bold text-purple-600 hover:underline">
+                            Lihat semua
+                        </button>
+                    </div>
+                    <div id="home-rumpun-preview" class="grid grid-cols-2 gap-2.5"></div>
+                </section>
+            </div>
+
+            <!-- ================= VIEW DETAIL KELOMPOK MARGA (SAAT IKON GRID DIKLIK) ================= -->
+            <div id="view-group-detail" class="hidden space-y-4 pt-1 animate-fade-up">
+                <button
+                    type="button"
+                    onclick="closeGroupDetail()"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-purple-50 hover:text-purple-700 px-3 py-2 rounded-full transition"
+                >
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali</span>
+                </button>
+                <div id="group-detail-content" class="space-y-3"></div>
+            </div>
+
+            <!-- ================= TAB 3: RUMPUN / DAFTAR MARGA LENGKAP ================= -->
+            <div id="tab-daftar" class="hidden space-y-4 pt-1 animate-fade-up">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">Daftar Lengkap Marga PARNA</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Filter berdasarkan rumpun atau ketuk marga untuk melihat detail silsilah.</p>
+                </div>
+                <div id="daftar-filter-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4"></div>
+                <div id="daftar-marga-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- ================= TAB 4: TENTANG ================= -->
+            <div id="tab-tentang" class="hidden space-y-4 pt-1 animate-fade-up">
+                <div class="rounded-3xl bg-gradient-to-br from-purple-600 to-indigo-700 text-white p-5 shadow-md space-y-2">
+                    <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center mb-1">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-lg font-extrabold">Parsadaan Raja Nai Ambaton</h2>
+                    <p class="text-xs text-purple-100 leading-relaxed">
+                        PARNA adalah persatuan seluruh keturunan Tuan Sorbadijulu (bergelar Raja Nai Ambaton / Datu Sindar Mataniari), generasi keempat dari Si Raja Batak.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-1.5">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Sumpah Leluhur (Tona)</div>
+                    <p class="text-sm font-extrabold text-slate-900 italic">&ldquo;Sisada anak, sisada boru&rdquo;</p>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Satu anak laki-laki, satu anak perempuan. Seluruh marga PARNA adalah satu keluarga kandung (satu darah), sehingga sesama marga PARNA pantang saling menikahi (<em>marito / mariboto</em>).
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+                    <div class="text-xs font-extrabold text-slate-900">Ringkasan Data Aplikasi</div>
+                    <div class="grid grid-cols-2 gap-2.5 text-center">
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="text-xl font-extrabold text-purple-700">8</div>
+                            <div class="text-[11px] text-slate-500 font-medium">Kelompok Marga</div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div id="stat-total-marga" class="text-xl font-extrabold text-emerald-700">0</div>
+                            <div class="text-[11px] text-slate-500 font-medium">Marga Terdaftar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- 6. BOTTOM NAVIGATION BAR TETAP DI BAWAH -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-slate-200 z-40 px-2 py-2 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+            <button type="button" onclick="switchTab('beranda')" data-nav="beranda" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-purple-600 transition">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold">Beranda</span>
+            </button>
+            <button type="button" onclick="switchTab('cek')" data-nav="cek" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">Cek Adat</span>
+            </button>
+            <button type="button" onclick="switchTab('daftar')" data-nav="daftar" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+                <i data-lucide="list-tree" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">Rumpun</span>
+            </button>
+            <button type="button" onclick="switchTab('tentang')" data-nav="tentang" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+                <i data-lucide="info" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">Tentang</span>
+            </button>
+        </nav>
+
+        <!-- MODAL DETAIL MARGA -->
+        <div id="marga-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+            <div class="bg-white w-full max-w-[480px] rounded-t-3xl shadow-2xl overflow-hidden animate-fade-up">
+                <div class="bg-gradient-to-r from-purple-600 to-indigo-600 px-5 py-4 text-white flex items-start justify-between gap-3">
+                    <div>
+                        <span id="modal-group" class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/20 text-white px-2.5 py-0.5 rounded-full mb-1">Rumpun</span>
+                        <h3 id="modal-title" class="text-lg font-extrabold">Nama Marga</h3>
+                        <p id="modal-alias" class="text-xs text-purple-100 mt-0.5 hidden"></p>
+                    </div>
+                    <button type="button" onclick="closeModal()" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition" aria-label="Tutup">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="p-5 space-y-4 max-h-[60vh] overflow-y-auto">
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="text-[10px] text-slate-400 font-bold uppercase">Generasi</div>
+                            <div id="modal-gen" class="font-bold text-slate-900 mt-0.5">-</div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="text-[10px] text-slate-400 font-bold uppercase">Sub-Etnis</div>
+                            <div id="modal-etnis" class="font-bold text-slate-900 mt-0.5">-</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Keterangan</div>
+                        <p id="modal-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">-</p>
+                    </div>
+
+                    <div id="modal-sub-wrap" class="hidden">
+                        <div class="text-[11px] font-bold text-slate-500 uppercase mb-1.5">Sub-Marga</div>
+                        <div id="modal-sub-list" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex gap-2">
+                    <button
+                        type="button"
+                        id="modal-check-btn"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition"
+                    >
+                        <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                        <span>Cek Hubungan Adat dengan Marga Ini</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL FILOSOFI ADAT (SISADA ANAK) -->
+        <div id="filosofi-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+            <div class="bg-white w-full max-w-[480px] rounded-t-3xl shadow-2xl overflow-hidden animate-fade-up">
+                <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-4 text-white flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                        <h3 class="text-base font-extrabold">Filosofi Adat PARNA</h3>
+                    </div>
+                    <button type="button" onclick="closeFilosofiModal()" class="p-1.5 rounded-full bg-white/20 hover:bg-white/30 transition" aria-label="Tutup">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <p class="font-extrabold text-slate-900 text-base italic">&ldquo;Sisada anak, sisada boru&rdquo;</p>
+                    <p>
+                        Artinya satu anak laki-laki, satu anak perempuan. Seluruh keturunan Raja Nai Ambaton (PARNA) terikat sumpah leluhur sebagai satu saudara kandung.
+                    </p>
+                    <p>
+                        Oleh karena itu, sesama marga PARNA pantang saling menikahi (<em>marito / mariboto</em>) dan wajib saling memanggil <strong>iboto / ito</strong>.
+                    </p>
+                    <button type="button" onclick="closeFilosofiModal()" class="w-full py-2.5 mt-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+                        Mengerti
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Data 8 Kelompok Marga PARNA
+        const GROUPS = [
+            { id: 'leluhur', title: 'Garis Utama', label: 'Garis Utama', icon: 'crown', color: 'bg-amber-100 text-amber-600', type: 'hulu', desc: 'Si Raja Batak hingga Tuan Sorbadijulu / Raja Nai Ambaton.' },
+            { id: 'simbolon', title: 'Simbolon Tua', label: 'Simbolon Tua', icon: 'users', color: 'bg-rose-100 text-rose-600', type: 'marga', desc: 'Simbolon, Tinambunan, Tumanggor, Maharaja, Turutan, Pinayungan, Nahampun.' },
+            { id: 'tamba', title: 'Tamba Tua', label: 'Tamba Tua', icon: 'landmark', color: 'bg-orange-100 text-orange-600', type: 'marga', desc: 'Tamba, Siallagan, Turnip, Siambaton, Rumahorbo, Napitu, Sitio.' },
+            { id: 'siopatama', title: 'Si Opat Ama', label: 'Si Opat Ama', icon: 'git-branch', color: 'bg-emerald-100 text-emerald-600', type: 'marga', desc: 'Sidabutar, Sijabat, Siadari, Sidabalok.' },
+            { id: 'saragi', title: 'Saragi Tua', label: 'Saragi Tua', icon: 'trees', color: 'bg-teal-100 text-teal-600', type: 'marga', desc: 'Saragi/Saragih, Simalango, Saing, Simarmata, Nadeak.' },
+            { id: 'munte', title: 'Munte Tua', label: 'Munte Tua', icon: 'network', color: 'bg-blue-100 text-blue-600', type: 'marga', desc: 'Munte/Munthe, Dalimunthe, Sitanggang, Sigalingging, Simanihuruk, Sidauruk.' },
+            { id: 'karo', title: 'Karo', label: 'Karo', icon: 'compass', color: 'bg-purple-100 text-purple-600', type: 'marga', desc: 'Sub-marga Ginting dalam ikatan persaudaraan PARNA.' },
+            { id: 'pakpak', title: 'Pakpak / Dairi', label: 'Pakpak/Dairi', icon: 'map-pin', color: 'bg-indigo-100 text-indigo-600', type: 'marga', desc: 'Banurea, Bancin, Boangmanalu, Berampu, Berasa, Beringin, Gajah, Tendang, Saraan, Kombih, Capah, Pasi, Manik Kecupak.' },
+        ];
+
+        // Data Lengkap Seluruh Marga PARNA
+        const MARGA_DATA = [
+            // Simbolon Tua
+            { id: 'simbolon', group: 'simbolon', nama: 'Simbolon', alias: 'Induk Simbolon Tua', generasi: 'Gen 6', etnis: ['Toba', 'Pakpak/Dairi'], subMarga: ['Tuan', 'Altong', 'Panihai', 'Suhut Nihuta', 'Sirimbang', 'Hapotan', 'Pande Sahata', 'Juara Bulan'], desc: 'Marga tertua rumpun Simbolon Tua dengan delapan sub-marga utama.' },
+            { id: 'tinambunan', group: 'simbolon', nama: 'Tinambunan', alias: '', generasi: 'Gen 7', etnis: ['Toba', 'Pakpak/Dairi'], subMarga: [], desc: 'Keturunan Simbolon Tua di wilayah Toba dan Pakpak/Dairi.' },
+            { id: 'tumanggor', group: 'simbolon', nama: 'Tumanggor', alias: 'Tumangger', generasi: 'Gen 7', etnis: ['Toba', 'Pakpak/Dairi'], subMarga: [], desc: 'Dikenal sebagai Tumanggor (Toba) dan Tumangger (Pakpak/Dairi).' },
+            { id: 'maharaja', group: 'simbolon', nama: 'Maharaja', alias: '', generasi: 'Gen 7', etnis: ['Toba', 'Pakpak/Dairi'], subMarga: [], desc: 'Kelompok marga keturunan Simbolon Tua.' },
+            { id: 'turutan', group: 'simbolon', nama: 'Turutan', alias: 'Turuten', generasi: 'Gen 7', etnis: ['Toba', 'Pakpak/Dairi'], subMarga: [], desc: 'Dikenal sebagai Turutan (Toba) dan Turuten (Pakpak/Dairi).' },
+            { id: 'pinayungan', group: 'simbolon', nama: 'Pinayungan', alias: 'Pinayungen', generasi: 'Gen 7', etnis: ['Toba', 'Pakpak/Dairi'], subMarga: [], desc: 'Keturunan Simbolon Tua yang juga dikenal sebagai Pinayungen.' },
+            { id: 'nahampun', group: 'simbolon', nama: 'Nahampun', alias: 'Anak Ampun', generasi: 'Gen 7', etnis: ['Toba', 'Pakpak/Dairi'], subMarga: [], desc: 'Keturunan bungsu Simbolon Tua, dikenal juga sebagai Anak Ampun.' },
+            // Tamba Tua
+            { id: 'tamba', group: 'tamba', nama: 'Tamba', alias: 'Induk Tamba Tua', generasi: 'Gen 6', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Marga induk putra kedua Raja Nai Ambaton.' },
+            { id: 'siallagan', group: 'tamba', nama: 'Siallagan', alias: '', generasi: 'Gen 7', etnis: ['Toba'], subMarga: [], desc: 'Keturunan Tamba Tua di Ambarita, Pulau Samosir.' },
+            { id: 'turnip', group: 'tamba', nama: 'Turnip', alias: '', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Keturunan Tamba Tua yang tersebar di Samosir dan Simalungun.' },
+            { id: 'siambaton', group: 'tamba', nama: 'Siambaton', alias: '', generasi: 'Gen 7', etnis: ['Toba'], subMarga: [], desc: 'Kelompok marga utama dari rumpun Tamba Tua.' },
+            { id: 'rumahorbo', group: 'tamba', nama: 'Rumahorbo', alias: '', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Keturunan Tamba Tua dari Pulau Samosir.' },
+            { id: 'napitu', group: 'tamba', nama: 'Napitu', alias: '', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Keturunan Tamba Tua di Toba dan Simalungun.' },
+            { id: 'sitio', group: 'tamba', nama: 'Sitio', alias: '', generasi: 'Gen 7', etnis: ['Toba'], subMarga: [], desc: 'Keturunan Tamba Tua di kawasan Danau Toba.' },
+            // Si Opat Ama
+            { id: 'sidabutar', group: 'siopatama', nama: 'Sidabutar', alias: 'Si Opat Ama', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Sulung dari Si Opat Ama (rumpun Tamba Tua) di Tomok, Samosir.' },
+            { id: 'sijabat', group: 'siopatama', nama: 'Sijabat', alias: 'Si Opat Ama', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Bagian dari kelompok Si Opat Ama (Sidabutar, Sijabat, Siadari, Sidabalok).' },
+            { id: 'siadari', group: 'siopatama', nama: 'Siadari', alias: 'Si Opat Ama', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Bagian dari kelompok Si Opat Ama di kawasan Tomok, Samosir.' },
+            { id: 'sidabalok', group: 'siopatama', nama: 'Sidabalok', alias: 'Si Opat Ama', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Anggota keempat kelompok bersaudara Si Opat Ama.' },
+            // Saragi Tua
+            { id: 'saragi', group: 'saragi', nama: 'Saragi / Saragih', alias: 'Induk Saragi Tua', generasi: 'Gen 6', etnis: ['Toba', 'Simalungun'], subMarga: ['Dajawak', 'Damunthe', 'Dasalak', 'Sumbayak', 'Garingging'], desc: 'Marga induk rumpun Saragi Tua, besar di Simalungun sebagai Saragih.' },
+            { id: 'simalango', group: 'saragi', nama: 'Simalango', alias: '', generasi: 'Gen 7', etnis: ['Toba'], subMarga: [], desc: 'Keturunan Saragi Tua dari Pulau Samosir.' },
+            { id: 'saing', group: 'saragi', nama: 'Saing', alias: '', generasi: 'Gen 7', etnis: ['Toba'], subMarga: [], desc: 'Kelompok marga dalam rumpun Saragi Tua.' },
+            { id: 'simarmata', group: 'saragi', nama: 'Simarmata', alias: '', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Keturunan besar Saragi Tua di Samosir dan Simalungun.' },
+            { id: 'nadeak', group: 'saragi', nama: 'Nadeak', alias: '', generasi: 'Gen 7', etnis: ['Toba'], subMarga: [], desc: 'Keturunan Saragi Tua di wilayah Samosir.' },
+            // Munte Tua
+            { id: 'munte', group: 'munte', nama: 'Munte / Munthe', alias: 'Induk Munte Tua', generasi: 'Gen 6', etnis: ['Toba', 'Simalungun', 'Karo', 'Angkola/Mandailing'], subMarga: [], desc: 'Marga induk putra keempat Raja Nai Ambaton.' },
+            { id: 'dalimunthe', group: 'munte', nama: 'Dalimunthe', alias: '', generasi: 'Gen 7', etnis: ['Angkola/Mandailing', 'Toba'], subMarga: [], desc: 'Keturunan Munte Tua di Angkola, Mandailing, dan Labuhanbatu.' },
+            { id: 'sitanggang', group: 'munte', nama: 'Sitanggang', alias: '', generasi: 'Gen 7', etnis: ['Toba'], subMarga: ['Bau', 'Gusar', 'Lipan', 'Silo', 'Upar'], desc: 'Marga besar keturunan Munte Tua dengan lima sub-marga utama.' },
+            { id: 'sigalingging', group: 'munte', nama: 'Sigalingging', alias: '', generasi: 'Gen 7', etnis: ['Toba'], subMarga: [], desc: 'Keturunan Munte Tua yang erat dengan Sitanggang dan Sidauruk.' },
+            { id: 'simanihuruk', group: 'munte', nama: 'Simanihuruk', alias: 'Manihuruk', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Dikenal juga sebagai Manihuruk.' },
+            { id: 'sidauruk', group: 'munte', nama: 'Sidauruk', alias: '', generasi: 'Gen 7', etnis: ['Toba', 'Simalungun'], subMarga: [], desc: 'Keturunan Munte Tua di Samosir dan Simalungun.' },
+            // Karo (Ginting)
+            { id: 'ginting-munthe', group: 'karo', nama: 'Ginting Munthe', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting yang berkerabat erat dengan Munte / Munthe.' },
+            { id: 'ginting-pase', group: 'karo', nama: 'Ginting Pase', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting dalam ikatan persaudaraan PARNA.' },
+            { id: 'ginting-manik', group: 'karo', nama: 'Ginting Manik', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting dalam ikatan persaudaraan PARNA.' },
+            { id: 'ginting-sugihen', group: 'karo', nama: 'Ginting Sugihen', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting di tanah Karo.' },
+            { id: 'ginting-seragih', group: 'karo', nama: 'Ginting Seragih', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting yang berkerabat dengan Saragi / Saragih.' },
+            { id: 'ginting-suka', group: 'karo', nama: 'Ginting Suka', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting di tanah Karo.' },
+            { id: 'ginting-munte', group: 'karo', nama: 'Ginting Munte', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting dalam lingkungan PARNA.' },
+            { id: 'ginting-ajartambun', group: 'karo', nama: 'Ginting Ajartambun', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting di tanah Karo.' },
+            { id: 'ginting-babo', group: 'karo', nama: 'Ginting Babo', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting di tanah Karo.' },
+            { id: 'ginting-beras', group: 'karo', nama: 'Ginting Beras', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting di tanah Karo.' },
+            { id: 'ginting-capah', group: 'karo', nama: 'Ginting Capah', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting yang berkerabat dengan Capah di Pakpak/Dairi.' },
+            { id: 'ginting-gurupatih', group: 'karo', nama: 'Ginting Gurupatih', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting di tanah Karo.' },
+            { id: 'ginting-jadibata', group: 'karo', nama: 'Ginting Jadibata', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting di tanah Karo.' },
+            { id: 'ginting-jawak', group: 'karo', nama: 'Ginting Jawak', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting di tanah Karo.' },
+            { id: 'ginting-tumangger', group: 'karo', nama: 'Ginting Tumangger', alias: 'Merga Ginting', generasi: 'Karo', etnis: ['Karo'], subMarga: [], desc: 'Sub-marga Ginting yang berkerabat dengan Tumanggor / Tumangger.' },
+            // Pakpak / Dairi
+            { id: 'banurea', group: 'pakpak', nama: 'Banurea', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'bancin', group: 'pakpak', nama: 'Bancin', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'boangmanalu', group: 'pakpak', nama: 'Boangmanalu', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'berampu', group: 'pakpak', nama: 'Berampu', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'berasa', group: 'pakpak', nama: 'Berasa', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'beringin', group: 'pakpak', nama: 'Beringin', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'gajah', group: 'pakpak', nama: 'Gajah', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'tendang', group: 'pakpak', nama: 'Tendang', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'saraan', group: 'pakpak', nama: 'Saraan', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'kombih', group: 'pakpak', nama: 'Kombih', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'capah', group: 'pakpak', nama: 'Capah', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'pasi', group: 'pakpak', nama: 'Pasi', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Marga PARNA di wilayah adat Pakpak / Dairi.' },
+            { id: 'manik-kecupak', group: 'pakpak', nama: 'Manik Kecupak', alias: '', generasi: 'Pakpak', etnis: ['Pakpak/Dairi'], subMarga: [], desc: 'Keturunan marga Manik di Kecupak (PARNA).' },
+        ];
+
+        const NON_PARNA_ID = '__NON_PARNA__';
+        let currentModalMargaId = null;
+        let activeDaftarFilter = 'all';
+
+        // 1. Render Grid Menu Ikon 2x4
+        function renderGridIcons() {
+            const container = document.getElementById('grid-menu-icons');
+            container.innerHTML = GROUPS.map(g => `
+                <button
+                    type="button"
+                    onclick="openGroupDetail('${g.id}')"
+                    class="flex flex-col items-center gap-1.5 group focus:outline-none active:scale-95 transition"
+                >
+                    <div class="w-14 h-14 rounded-2xl ${g.color} flex items-center justify-center shadow-xs group-hover:shadow-md transition">
+                        <i data-lucide="${g.icon}" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-700 text-center leading-tight line-clamp-1">${g.label}</span>
+                </button>
+            `).join('');
+        }
+
+        // 2. Render Pratinjau Rumpun Utama di Beranda
+        function renderHomeRumpunPreview() {
+            const container = document.getElementById('home-rumpun-preview');
+            const utama = GROUPS.filter(g => ['simbolon', 'tamba', 'saragi', 'munte'].includes(g.id));
+            container.innerHTML = utama.map(g => {
+                const count = MARGA_DATA.filter(m => m.group === g.id).length;
+                return `
+                    <button
+                        type="button"
+                        onclick="openGroupDetail('${g.id}')"
+                        class="text-left rounded-2xl border border-slate-200 bg-white hover:border-purple-300 p-3 flex items-center gap-2.5 shadow-xs transition active:scale-[0.98]"
+                    >
+                        <div class="w-9 h-9 rounded-xl ${g.color} flex items-center justify-center shrink-0">
+                            <i data-lucide="${g.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold text-slate-900 truncate">${g.title}</div>
+                            <div class="text-[10px] text-slate-500 font-medium">${count} marga</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 3. Navigasi Tab Bottom Bar
+        window.switchTab = function(tab) {
+            document.getElementById('tab-beranda').classList.add('hidden');
+            document.getElementById('view-group-detail').classList.add('hidden');
+            document.getElementById('tab-daftar').classList.add('hidden');
+            document.getElementById('tab-tentang').classList.add('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.nav === tab;
+                btn.classList.toggle('text-purple-600', isActive);
+                btn.classList.toggle('text-slate-400', !isActive);
+                const label = btn.querySelector('span');
+                if (label) {
+                    label.classList.toggle('font-bold', isActive);
+                    label.classList.toggle('font-semibold', !isActive);
+                }
+            });
+
+            if (tab === 'beranda') {
+                document.getElementById('tab-beranda').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (tab === 'cek') {
+                document.getElementById('tab-beranda').classList.remove('hidden');
+                focusCekAdat();
+            } else if (tab === 'daftar') {
+                document.getElementById('tab-daftar').classList.remove('hidden');
+                renderDaftarTab();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (tab === 'tentang') {
+                document.getElementById('tab-tentang').classList.remove('hidden');
+                document.getElementById('stat-total-marga').textContent = MARGA_DATA.length;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            lucide.createIcons();
+        };
+
+        window.focusCekAdat = function() {
+            document.getElementById('tab-beranda').classList.remove('hidden');
+            document.getElementById('view-group-detail').classList.add('hidden');
+            const sec = document.getElementById('section-temukan');
+            sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => document.getElementById('namarito-input-1').focus(), 250);
+        };
+
+        // 4. Buka Detail Kelompok Marga
+        window.openGroupDetail = function(groupId) {
+            const g = GROUPS.find(x => x.id === groupId);
+            if (!g) return;
+
+            document.getElementById('tab-beranda').classList.add('hidden');
+            document.getElementById('tab-daftar').classList.add('hidden');
+            document.getElementById('tab-tentang').classList.add('hidden');
+            document.getElementById('view-group-detail').classList.remove('hidden');
+
+            const container = document.getElementById('group-detail-content');
+            if (g.type === 'hulu') {
+                const leluhur = [
+                    { gen: 'Gen 1', nama: 'Si Raja Batak', ket: 'Leluhur utama seluruh bangsa Batak.' },
+                    { gen: 'Gen 2', nama: 'Raja Isumbaon', ket: 'Putra kedua Si Raja Batak.' },
+                    { gen: 'Gen 3', nama: 'Tuan Sorimangaraja', ket: 'Putra sulung Raja Isumbaon.' },
+                    { gen: 'Gen 4', nama: 'Tuan Sorbadijulu (Raja Nai Ambaton)', ket: 'Bergelar Datu Sindar Mataniari, leluhur seluruh marga PARNA.' },
+                ];
+                container.innerHTML = `
+                    <div class="rounded-3xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-4 shadow-md">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-purple-200">Generasi 1 &ndash; 4</div>
+                        <h2 class="text-lg font-extrabold">${g.title}</h2>
+                        <p class="text-xs text-purple-100 mt-0.5">${g.desc}</p>
+                    </div>
+                    <div class="py-1">
+                        ${leluhur.map((l, i) => `
+                            <div class="rounded-2xl border ${i === 3 ? 'border-amber-400 bg-amber-50' : 'border-slate-200 bg-white'} p-3.5 flex items-center gap-3 shadow-xs">
+                                <div class="w-11 h-11 rounded-xl ${i === 3 ? 'bg-amber-500 text-white' : 'bg-purple-100 text-purple-700'} font-extrabold text-[11px] flex items-center justify-center shrink-0">${l.gen}</div>
+                                <div>
+                                    <div class="text-sm font-extrabold text-slate-900">${l.nama}</div>
+                                    <div class="text-[11px] text-slate-600 mt-0.5">${l.ket}</div>
+                                </div>
+                            </div>
+                            ${i < leluhur.length - 1 ? '<div class="tree-line"></div>' : ''}
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                const items = MARGA_DATA.filter(m => m.group === g.id);
+                container.innerHTML = `
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl ${g.color} flex items-center justify-center shrink-0">
+                            <i data-lucide="${g.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900">${g.title}</h2>
+                            <p class="text-xs text-slate-500">${items.length} marga terdaftar &bull; Ketuk untuk detail</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        ${items.map(m => `
+                            <button
+                                type="button"
+                                onclick="openMargaModal('${m.id}')"
+                                class="w-full text-left rounded-2xl border border-slate-200 bg-white hover:border-purple-400 p-3.5 flex items-center justify-between gap-3 shadow-xs transition active:scale-[0.99]"
+                            >
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-sm font-extrabold text-slate-900 truncate">${m.nama}</span>
+                                        <span class="text-[10px] font-bold bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full shrink-0">${m.generasi}</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1 mt-1.5">
+                                        ${m.etnis.map(e => `<span class="text-[10px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${e}</span>`).join('')}
+                                    </div>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.closeGroupDetail = function() {
+            document.getElementById('view-group-detail').classList.add('hidden');
+            document.getElementById('tab-beranda').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // 5. Render Tab Daftar Marga Lengkap
+        function renderDaftarTab() {
+            const chips = document.getElementById('daftar-filter-chips');
+            const filterGroups = [{ id: 'all', label: 'Semua' }, ...GROUPS.filter(g => g.type === 'marga')];
+            chips.innerHTML = filterGroups.map(g => `
+                <button
+                    type="button"
+                    onclick="setDaftarFilter('${g.id}')"
+                    class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${activeDaftarFilter === g.id ? 'bg-purple-600 text-white border-purple-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-purple-300'}"
+                >
+                    ${g.label}
+                </button>
+            `).join('');
+
+            const list = document.getElementById('daftar-marga-list');
+            const items = activeDaftarFilter === 'all' ? MARGA_DATA : MARGA_DATA.filter(m => m.group === activeDaftarFilter);
+            list.innerHTML = items.map(m => {
+                const gTitle = GROUPS.find(g => g.id === m.group)?.title || '';
+                return `
+                    <button
+                        type="button"
+                        onclick="openMargaModal('${m.id}')"
+                        class="w-full text-left rounded-2xl border border-slate-200 bg-white hover:border-purple-400 p-3.5 flex items-center justify-between gap-3 shadow-xs transition active:scale-[0.99]"
+                    >
+                        <div class="min-w-0">
+                            <div class="text-sm font-extrabold text-slate-900 truncate">${m.nama}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${gTitle} &bull; ${m.etnis.join(', ')}</div>
+                        </div>
+                        <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full shrink-0">Detail</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.setDaftarFilter = function(id) {
+            activeDaftarFilter = id;
+            renderDaftarTab();
+        };
+
+        // 6. Modal Detail Marga & Modal Filosofi
+        window.openMargaModal = function(id) {
+            const m = MARGA_DATA.find(x => x.id === id);
+            if (!m) return;
+            currentModalMargaId = id;
+            const gTitle = GROUPS.find(g => g.id === m.group)?.title || 'PARNA';
+
+            document.getElementById('modal-group').textContent = gTitle;
+            document.getElementById('modal-title').textContent = m.nama;
+            const aliasEl = document.getElementById('modal-alias');
+            if (m.alias) {
+                aliasEl.textContent = m.alias;
+                aliasEl.classList.remove('hidden');
+            } else {
+                aliasEl.classList.add('hidden');
+            }
+            document.getElementById('modal-gen').textContent = m.generasi;
+            document.getElementById('modal-etnis').textContent = m.etnis.join(', ');
+            document.getElementById('modal-desc').textContent = m.desc;
+
+            const subWrap = document.getElementById('modal-sub-wrap');
+            const subList = document.getElementById('modal-sub-list');
+            if (m.subMarga && m.subMarga.length > 0) {
+                subList.innerHTML = m.subMarga.map(s => `<span class="text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200 px-2.5 py-1 rounded-lg">${s}</span>`).join('');
+                subWrap.classList.remove('hidden');
+            } else {
+                subWrap.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('marga-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeModal = function() {
+            const modal = document.getElementById('marga-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.openFilosofiModal = function() {
+            const modal = document.getElementById('filosofi-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeFilosofiModal = function() {
+            const modal = document.getElementById('filosofi-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        document.getElementById('modal-check-btn').addEventListener('click', () => {
+            const m = MARGA_DATA.find(x => x.id === currentModalMargaId);
+            closeModal();
+            if (m) selectCombo(1, m.id, m.nama);
+            switchTab('cek');
+            setTimeout(() => document.getElementById('namarito-input-2').focus(), 300);
+        });
+
+        document.getElementById('marga-modal').addEventListener('click', e => { if (e.target.id === 'marga-modal') closeModal(); });
+        document.getElementById('filosofi-modal').addEventListener('click', e => { if (e.target.id === 'filosofi-modal') closeFilosofiModal(); });
+
+        // 7. Searchable Combo-Box Input (Ketik & Dropdown Chevron)
+        function renderComboList(slot, query = '') {
+            const listEl = document.getElementById(`namarito-list-${slot}`);
+            const q = query.trim().toLowerCase();
+            let html = '';
+
+            GROUPS.filter(g => g.type === 'marga').forEach(g => {
+                const items = MARGA_DATA.filter(m =>
+                    m.group === g.id &&
+                    (!q || m.nama.toLowerCase().includes(q) || (m.alias && m.alias.toLowerCase().includes(q)))
+                );
+                if (items.length > 0) {
+                    html += `<div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 sticky top-0 border-b border-purple-100">${g.title}</div>`;
+                    items.forEach(m => {
+                        const safeNama = m.nama.replace(/'/g, "\\'");
+                        html += `
+                            <button type="button" onclick="selectCombo(${slot}, '${m.id}', '${safeNama}')" class="w-full text-left px-3 py-2 text-xs hover:bg-purple-50 flex items-center justify-between border-b border-slate-50 last:border-none">
+                                <span class="font-semibold text-slate-800">${m.nama}</span>
+                                <span class="text-[9px] font-bold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded-full">PARNA</span>
+                            </button>
+                        `;
+                    });
+                }
+            });
+
+            if (!q || 'non-parna'.includes(q) || 'non parna'.includes(q)) {
+                html += `
+                    <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 sticky top-0 border-b border-emerald-100">Lainnya</div>
+                    <button type="button" onclick="selectCombo(${slot}, '${NON_PARNA_ID}', 'Non-PARNA')" class="w-full text-left px-3 py-2 text-xs hover:bg-emerald-50 flex items-center justify-between">
+                        <span class="font-semibold text-slate-800">Non-PARNA (Di luar PARNA)</span>
+                        <span class="text-[9px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">Non-PARNA</span>
+                    </button>
+                `;
+            }
+
+            if (!html && q) {
+                const safeQ = query.trim().replace(/'/g, "\\'");
+                html = `<button type="button" onclick="selectCombo(${slot}, '${NON_PARNA_ID}', '${safeQ}')" class="w-full text-left px-3 py-2.5 text-xs hover:bg-emerald-50 text-slate-700">Gunakan <strong>"${query.trim()}"</strong> sebagai Non-PARNA</button>`;
+            }
+            listEl.innerHTML = html;
+        }
+
+        window.selectCombo = function(slot, id, label) {
+            document.getElementById(`namarito-${slot}`).value = id;
+            document.getElementById(`namarito-input-${slot}`).value = label;
+            document.getElementById(`namarito-clear-${slot}`).classList.toggle('hidden', !label);
+            document.getElementById(`namarito-list-${slot}`).classList.add('hidden');
+        };
+
+        window.swapMarga = function() {
+            const id1 = document.getElementById('namarito-1').value;
+            const v1 = document.getElementById('namarito-input-1').value;
+            const id2 = document.getElementById('namarito-2').value;
+            const v2 = document.getElementById('namarito-input-2').value;
+            selectCombo(1, id2, v2);
+            selectCombo(2, id1, v1);
+            if (!document.getElementById('namarito-result').classList.contains('hidden')) {
+                checkNamarito();
+            }
+        };
+
+        function setupCombo(slot) {
+            const inp = document.getElementById(`namarito-input-${slot}`);
+            const hid = document.getElementById(`namarito-${slot}`);
+            const clr = document.getElementById(`namarito-clear-${slot}`);
+            const tgl = document.getElementById(`namarito-toggle-${slot}`);
+            const lst = document.getElementById(`namarito-list-${slot}`);
+            const other = document.getElementById(`namarito-list-${slot === 1 ? 2 : 1}`);
+
+            inp.addEventListener('focus', () => {
+                other.classList.add('hidden');
+                renderComboList(slot, inp.value);
+                lst.classList.remove('hidden');
+            });
+            inp.addEventListener('input', () => {
+                hid.value = '';
+                clr.classList.toggle('hidden', !inp.value);
+                renderComboList(slot, inp.value);
+                lst.classList.remove('hidden');
+            });
+            clr.addEventListener('click', () => {
+                hid.value = '';
+                inp.value = '';
+                clr.classList.add('hidden');
+                renderComboList(slot, '');
+                lst.classList.remove('hidden');
+                inp.focus();
+            });
+            tgl.addEventListener('click', () => {
+                const open = !lst.classList.contains('hidden');
+                other.classList.add('hidden');
+                if (open) lst.classList.add('hidden');
+                else {
+                    renderComboList(slot, '');
+                    lst.classList.remove('hidden');
+                    inp.focus();
+                }
+            });
+        }
+
+        function resolveMarga(id, text) {
+            const t = (text || '').trim();
+            if (!id && !t) return null;
+            if (id === NON_PARNA_ID) return { type: 'non', name: t || 'Non-PARNA' };
+            if (id) {
+                const f = MARGA_DATA.find(m => m.id === id);
+                if (f) return { type: 'parna', name: f.nama, data: f };
+            }
+            const exact = MARGA_DATA.find(m => m.nama.toLowerCase() === t.toLowerCase());
+            if (exact) return { type: 'parna', name: exact.nama, data: exact };
+            return { type: 'non', name: t };
+        }
+
+        // Hasil Cek Hubungan Adat — Horizontal Ringkas (Rata Kiri - Kanan)
+        window.checkNamarito = function() {
+            const res = document.getElementById('namarito-result');
+            const m1 = resolveMarga(document.getElementById('namarito-1').value, document.getElementById('namarito-input-1').value);
+            const m2 = resolveMarga(document.getElementById('namarito-2').value, document.getElementById('namarito-input-2').value);
+
+            if (!m1 || !m2) {
+                res.className = 'rounded-2xl p-3 bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center gap-2 animate-fade-up';
+                res.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i><span>Mohon isi <strong>Marga Pertama</strong> dan <strong>Marga Kedua</strong> terlebih dahulu.</span>`;
+                res.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            if (m1.type === 'parna' && m2.type === 'parna') {
+                const g1 = GROUPS.find(g => g.id === m1.data.group)?.title || 'PARNA';
+                const g2 = GROUPS.find(g => g.id === m2.data.group)?.title || 'PARNA';
+                res.className = 'rounded-2xl p-3 bg-white text-slate-900 border-l-4 border-l-red-600 shadow-lg animate-fade-up';
+                res.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="flex flex-col items-center justify-center shrink-0 w-20 text-center">
+                            <div class="w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center mb-1">
+                                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[9px] font-extrabold uppercase tracking-tight bg-red-100 text-red-700 px-1.5 py-0.5 rounded-full leading-tight">MARITO</span>
+                        </div>
+                        <div class="flex-1 min-w-0 border-l border-slate-200 pl-3 text-[11px] leading-snug">
+                            <div class="font-extrabold text-red-700 text-xs">PANTANG MENIKAH</div>
+                            <div class="text-slate-700 mt-0.5"><strong>${m1.name}</strong> (${g1}) &times; <strong>${m2.name}</strong> (${g2}) sama-sama keturunan <strong>PARNA</strong>.</div>
+                            <div class="text-red-700 font-semibold mt-0.5">Panggilan: <em>iboto / ito</em> (saudara kandung).</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                res.className = 'rounded-2xl p-3 bg-white text-slate-900 border-l-4 border-l-emerald-600 shadow-lg animate-fade-up';
+                res.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="flex flex-col items-center justify-center shrink-0 w-20 text-center">
+                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center mb-1">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[9px] font-extrabold uppercase tracking-tight bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-tight">AMAN</span>
+                        </div>
+                        <div class="flex-1 min-w-0 border-l border-slate-200 pl-3 text-[11px] leading-snug">
+                            <div class="font-extrabold text-emerald-700 text-xs">BUKAN MARITO</div>
+                            <div class="text-slate-700 mt-0.5"><strong>${m1.name}</strong> &amp; <strong>${m2.name}</strong> tidak keduanya berada di dalam rumpun PARNA.</div>
+                            <div class="text-emerald-700 font-semibold mt-0.5">Panggilan adat mengikuti <em>Dalihan Na Tolu</em> setempat.</div>
+                        </div>
+                    </div>
+                `;
+            }
+            res.classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        // 8. Pencarian Global Real-Time Header
+        const gSearch = document.getElementById('global-search');
+        const gClear = document.getElementById('clear-global-search');
+        const gDrop = document.getElementById('global-search-dropdown');
+
+        gSearch.addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase();
+            gClear.classList.toggle('hidden', !q);
+            if (!q) {
+                gDrop.classList.add('hidden');
+                return;
+            }
+            const matches = MARGA_DATA.filter(m =>
+                m.nama.toLowerCase().includes(q) ||
+                (m.alias && m.alias.toLowerCase().includes(q)) ||
+                m.etnis.some(et => et.toLowerCase().includes(q))
+            );
+            if (matches.length === 0) {
+                gDrop.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500">Marga "${e.target.value}" tidak ditemukan.</div>`;
+            } else {
+                gDrop.innerHTML = matches.slice(0, 12).map(m => {
+                    const gTitle = GROUPS.find(g => g.id === m.group)?.title || '';
+                    return `
+                        <button type="button" onclick="openMargaFromSearch('${m.id}')" class="w-full text-left px-4 py-2.5 hover:bg-purple-50 border-b border-slate-100 last:border-none flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-900">${m.nama}</div>
+                                <div class="text-[10px] text-slate-500">${gTitle} &bull; ${m.generasi}</div>
+                            </div>
+                            <span class="text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full">Detail</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+            gDrop.classList.remove('hidden');
+        });
+
+        window.openMargaFromSearch = function(id) {
+            gDrop.classList.add('hidden');
+            openMargaModal(id);
+        };
+
+        gClear.addEventListener('click', () => {
+            gSearch.value = '';
+            gClear.classList.add('hidden');
+            gDrop.classList.add('hidden');
+            gSearch.focus();
+        });
+
+        document.addEventListener('click', e => {
+            if (!e.target.closest('#combo-wrap-1')) document.getElementById('namarito-list-1').classList.add('hidden');
+            if (!e.target.closest('#combo-wrap-2')) document.getElementById('namarito-list-2').classList.add('hidden');
+            if (!e.target.closest('#global-search') && !e.target.closest('#global-search-dropdown')) gDrop.classList.add('hidden');
+        });
+
+        // Inisialisasi
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGridIcons();
+            renderHomeRumpunPreview();
+            setupCombo(1);
+            setupCombo(2);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
